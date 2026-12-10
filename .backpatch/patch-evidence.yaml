@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.8.2.1-backpatch-00005
+release: 2.8.2.1-backpatch-00006
 baseline: v2.8.2+backpatch.baseline
 fixes:
   - cve: CVE-2024-31141
@@ -54,12 +54,20 @@ fixes:
     basis: backport
     artifacts:
       - org.apache.kafka:kafka-clients
-    note: New in this release; ported onto 2.8.2; fixed at 2.8.2.1-backpatch-00005 (backpatch-kafka@c8927e551f8c).
+    note: Carried from 2.8.2.1-backpatch-00005; ported onto 2.8.2; fixed at 2.8.2.1-backpatch-00005 (backpatch-kafka@c8927e551f8c).
+  - cve: CVE-2026-35554
+    upstream_fix_url: https://github.com/apache/kafka/commit/9386374a083322ebe98dd958f3ec9dd0734fbc58
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-35554
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kafka/commit/538e9864ed54
+    basis: adapted
+    artifacts:
+      - org.apache.kafka:kafka-clients
+    note: New in this release; ported onto 2.8.2; fixed at 2.8.2.1-backpatch-00006 (backpatch-kafka@538e9864ed54).
 tests:
-  commit: c8927e551f8c7c44d8fdd9a1130e03eb810ee0a7
+  commit: 538e9864ed54e1c02734aa883a8732585f9a0de9
   command: ./gradlew --no-daemon --no-build-cache --offline -PmaxParallelForks=2 -PignoreFailures=true --continue :clients:test (all), :connect:mirror-client:test (all), :connect:runtime:test WorkerTest and WorkerConfigTest, :connect:mirror:test MirrorMakerConfigTest and MirrorConnectorConfigTest, :core:test RequestChannelTest, DynamicBrokerConfigTest, KafkaConfigTest, DynamicConfigChangeTest, BrokerApiVersionsCommandTest and SaslScramSslEndToEndAuthorizationTest (the tag's Gradle 6.8.1 wrapper, Scala 2.13); the report decides
   runtime: openjdk version 1.8.0_382 (Zulu 8.0.382), Gradle 6.8.1 wrapper of the repository
-  report: kafka-clients-2.8.2.1-backpatch-00005-tests.zip
-  report_sha256: 679b0cc19babaae5ed2d1bc7efe4984308d73443406bf27cf27da9fcb33f048f
+  report: kafka-clients-2.8.2.1-backpatch-00006-tests.zip
+  report_sha256: 3380ade3d4f4495063af3bd4f1a10ae5656e0088ac3ddf13cfa4c82aca1b1810
   result: pass
-  note: "6406 tests at the patch commit, 85 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.apache.kafka.clients.ClientUtilsTest#testParseAndValidateAddressesWithReverseLookup() (red at the baseline 2.8.2 and at 00001 for the same cause: resolves example.com over live DNS and expects its 2021 addresses; no fix commit touches ClientUtils (evidence-00001-baseline/README.txt, evidence-00001-counter/TEST-org.apache.kafka.clients.ClientUtilsTest.xml))."
+  note: "6407 tests at the patch commit, 85 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.apache.kafka.clients.ClientUtilsTest#testParseAndValidateAddressesWithReverseLookup() (red at the baseline 2.8.2 and at 00001 for the same cause: resolves example.com over live DNS and expects its 2021 addresses; no fix commit touches ClientUtils (evidence-00001-baseline/README.txt, evidence-00001-counter/TEST-org.apache.kafka.clients.ClientUtilsTest.xml))."
