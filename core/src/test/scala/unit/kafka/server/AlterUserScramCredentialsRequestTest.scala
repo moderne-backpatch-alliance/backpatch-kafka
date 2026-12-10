@@ -227,6 +227,8 @@ class AlterUserScramCredentialsRequestTest extends BaseRequestTest {
             .setSalt(saltBytes)
             .setSaltedPassword(saltedPasswordBytes),
         ))).build()
+    assertFalse(request1.toString.contains(saltBytes))
+    assertFalse(request1.toString.contains(saltedPasswordBytes))
     val results1 = sendAlterUserScramCredentialsRequest(request1).data.results
     assertEquals(2, results1.size)
     checkNoErrorsAlteringCredentials(results1)
