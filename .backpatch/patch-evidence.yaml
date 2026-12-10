@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.8.2.1-backpatch-00003
+release: 2.8.2.1-backpatch-00004
 baseline: v2.8.2+backpatch.baseline
 fixes:
   - cve: CVE-2024-31141
@@ -30,7 +30,7 @@ fixes:
     basis: backport
     artifacts:
       - org.apache.kafka:kafka-clients
-    note: New in this release; ported onto 2.8.2; fixed at 2.8.2.1-backpatch-00003 (backpatch-kafka@7d6704df0bb4).
+    note: Carried from 2.8.2.1-backpatch-00003; ported onto 2.8.2; fixed at 2.8.2.1-backpatch-00003 (backpatch-kafka@7d6704df0bb4).
   - cve: CVE-2025-27819
     upstream_fix_url: https://github.com/apache/kafka/commit/ae22ec1a0ea005664439c3f45111aa34390ecaa1
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-27819
@@ -38,12 +38,20 @@ fixes:
     basis: backport
     artifacts:
       - org.apache.kafka:kafka-clients
-    note: New in this release; ported onto 2.8.2; fixed at 2.8.2.1-backpatch-00003 (backpatch-kafka@7d6704df0bb4).
+    note: Carried from 2.8.2.1-backpatch-00003; ported onto 2.8.2; fixed at 2.8.2.1-backpatch-00003 (backpatch-kafka@7d6704df0bb4).
+  - cve: CVE-2025-27818
+    upstream_fix_url: https://github.com/apache/kafka/commit/4038edfafe43f01f262c47d81786442ad7ab0b03
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-27818
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kafka/commit/a970d3fd9a0c
+    basis: backport
+    artifacts:
+      - org.apache.kafka:kafka-clients
+    note: New in this release; ported onto 2.8.2; fixed at 2.8.2.1-backpatch-00004 (backpatch-kafka@a970d3fd9a0c).
 tests:
-  commit: 7d6704df0bb4287b26b6ad32ee0c2bb82eac8ca2
+  commit: a970d3fd9a0c5e5bf5e30f1819f9f556b54a2900
   command: ./gradlew --no-daemon --no-build-cache --offline -PmaxParallelForks=2 -PignoreFailures=true --continue :clients:test (all), :connect:mirror-client:test (all), :connect:runtime:test WorkerTest and WorkerConfigTest, :connect:mirror:test MirrorMakerConfigTest and MirrorConnectorConfigTest, :core:test RequestChannelTest, DynamicBrokerConfigTest, KafkaConfigTest, DynamicConfigChangeTest, BrokerApiVersionsCommandTest and SaslScramSslEndToEndAuthorizationTest (the tag's Gradle 6.8.1 wrapper, Scala 2.13); the report decides
   runtime: openjdk version 1.8.0_382 (Zulu 8.0.382), Gradle 6.8.1 wrapper of the repository
-  report: kafka-clients-2.8.2.1-backpatch-00003-tests.zip
-  report_sha256: 0ecd03e4cab9afd3322c5a88e951a1782b81c065a173f33fd50bfc1680fad160
+  report: kafka-clients-2.8.2.1-backpatch-00004-tests.zip
+  report_sha256: e8e63f11ef1349d9049609ec0f21713b79eead26edf6614571107515a2ba9346
   result: pass
   note: "6402 tests at the patch commit, 85 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.apache.kafka.clients.ClientUtilsTest#testParseAndValidateAddressesWithReverseLookup() (red at the baseline 2.8.2 and at 00001 for the same cause: resolves example.com over live DNS and expects its 2021 addresses; no fix commit touches ClientUtils (evidence-00001-baseline/README.txt, evidence-00001-counter/TEST-org.apache.kafka.clients.ClientUtilsTest.xml))."
