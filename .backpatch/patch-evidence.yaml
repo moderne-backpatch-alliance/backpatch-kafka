@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.6.2.1-backpatch-00002
+release: 3.6.2.1-backpatch-00003
 baseline: v3.6.2+backpatch.baseline
 fixes:
   - cve: CVE-2024-31141
@@ -22,12 +22,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.kafka:kafka-clients
-    note: New in this release; ported onto 3.6.2; fixed at 3.6.2.1-backpatch-00002 (backpatch-kafka@09f68ca).
+    note: Carried from 3.6.2.1-backpatch-00002; ported onto 3.6.2; fixed at 3.6.2.1-backpatch-00002 (backpatch-kafka@09f68ca).
+  - cve: CVE-2025-27817
+    upstream_fix_url: https://github.com/apache/kafka/commit/35829fddcbcf375eb0462d07a51bf8becb1b8757
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-27817
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kafka/commit/2ed63a895f55
+    basis: backport
+    artifacts:
+      - org.apache.kafka:kafka-clients
+    note: New in this release; ported onto 3.6.2; fixed at 3.6.2.1-backpatch-00003 (backpatch-kafka@2ed63a895f55).
 tests:
-  commit: 09f68ca20f43a7cb128fc25063c2bdfba9297dbc
+  commit: 2ed63a895f550f988b27f22c2cdc40aa6cce1283
   command: ./gradlew --no-daemon --no-build-cache --offline -PmaxParallelForks=2 -PignoreFailures=true --continue :clients:test (all), :connect:mirror-client:test (all), :connect:runtime:test WorkerTest and WorkerConfigTest, :connect:mirror:test MirrorMakerConfigTest and MirrorConnectorConfigTest, :core:test RequestChannelTest, DynamicBrokerConfigTest, KafkaConfigTest, DynamicConfigChangeTest, BrokerApiVersionsCommandTest, PartitionStateMachineTest, SaslScramSslEndToEndAuthorizationTest, KafkaApisTest and AlterUserScramCredentialsRequestTest (the tag's Gradle 8.2.1 wrapper, Scala 2.13); the report decides
   runtime: openjdk version 1.8.0_382 (Zulu 8.0.382), Gradle 8.2.1 wrapper of the repository
-  report: kafka-clients-3.6.2.1-backpatch-00002-tests.zip
-  report_sha256: 970f7f6934dca652343a8f19c4652aaeffad14c08dd711a6c584ad5e40a51687
+  report: kafka-clients-3.6.2.1-backpatch-00003-tests.zip
+  report_sha256: 324d3c735846b4b3aa938e90be776b9faf3650516ba8645681792d630ce2bd5b
   result: pass
-  note: "8327 tests at the patch commit, 67 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.apache.kafka.clients.ClientUtilsTest#testParseAndValidateAddressesWithReverseLookup() (red at the baseline 3.6.2: resolves example.com over live DNS and expects its old addresses; same test red for that cause at the baseline and at 00001 on kafka-2.8 and at the baseline on kafka-3.4; no fix commit touches ClientUtils (evidence-00001-baseline/README.txt, ../kafka-2.8/evidence-00001-counter/))."
+  note: "8333 tests at the patch commit, 67 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Known flake org.apache.kafka.common.security.oauthbearer.internals.secured.RefreshingHttpsJwksTest#testSecondaryRefreshAfterElapsedDelay() failed in the full run and passed when counter.py reran its class alone once, which counts as a pass (Peter's flaky rule, applied by the tool because this suite has no rerun of its own); the first run's report is in the archive as FLAKY-first-run-*. Ran, failed and accepted as named exceptions: org.apache.kafka.clients.ClientUtilsTest#testParseAndValidateAddressesWithReverseLookup() (red at the baseline 3.6.2: resolves example.com over live DNS and expects its old addresses; same test red for that cause at the baseline and at 00001 on kafka-2.8 and at the baseline on kafka-3.4; no fix commit touches ClientUtils (evidence-00001-baseline/README.txt, ../kafka-2.8/evidence-00001-counter/))."
