@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 3.8.1.1-backpatch-00002
+release: 3.8.1.1-backpatch-00003
 baseline: v3.8.1+backpatch.baseline
 fixes:
   - cve: CVE-2025-27817
@@ -18,12 +18,20 @@ fixes:
     basis: backport
     artifacts:
       - org.apache.kafka:kafka-clients
-    note: New in this release; ported onto 3.8.1; fixed at 3.8.1.1-backpatch-00002 (backpatch-kafka@5e8879ca9d12).
+    note: Carried from 3.8.1.1-backpatch-00002; ported onto 3.8.1; fixed at 3.8.1.1-backpatch-00002 (backpatch-kafka@5e8879ca9d12).
+  - cve: CVE-2026-33558
+    upstream_fix_url: https://github.com/apache/kafka/commit/7e9d50a0c2e27fc53e5c719e5604cd6333f1474d
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-33558
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-kafka/commit/0c178c6e2c1e
+    basis: adapted
+    artifacts:
+      - org.apache.kafka:kafka-clients
+    note: New in this release; ported onto 3.8.1; fixed at 3.8.1.1-backpatch-00003 (backpatch-kafka@0c178c6e2c1e).
 tests:
-  commit: 5e8879ca9d1213adc650b26420bcb815da4d8761
+  commit: 0c178c6e2c1eaddd423744b37e301a2165240c2d
   command: ./gradlew --no-daemon --no-build-cache --offline -PmaxParallelForks=2 -PignoreFailures=true --continue :clients:test (all), :core:test RequestChannelTest, KafkaApisTest and AlterUserScramCredentialsRequestTest (the tag's Gradle 8.7 wrapper, Scala 2.13); the report decides
   runtime: openjdk version 1.8.0_382 (Zulu 8.0.382), Gradle 8.7 wrapper of the repository
-  report: kafka-clients-3.8.1.1-backpatch-00002-tests.zip
-  report_sha256: 3662978dd33c76c8a8362cbf1fede95a617bbee1672cbc6f399df5be3ad83736
+  report: kafka-clients-3.8.1.1-backpatch-00003-tests.zip
+  report_sha256: 711c01fe9de04166c7877304c895fc67fb2016a82a49b1ac27286f135a3e1c66
   result: pass
   note: "11350 tests at the patch commit, 68 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.apache.kafka.clients.ClientUtilsTest#testParseAndValidateAddressesWithReverseLookup() (resolves example.com over live DNS and expects its old addresses (93.184.215.14 at 3.8.1); same test red for that cause at the baselines of kafka-2.8, kafka-3.0, kafka-3.4 and kafka-3.6; no fix commit touches ClientUtils (../kafka-3.4/evidence-00001-baseline/README.txt))."
